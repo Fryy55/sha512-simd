@@ -1,0 +1,6 @@
+# vscode workspace
+*.code-workspace
+
+# local files
+build/
+.cache/

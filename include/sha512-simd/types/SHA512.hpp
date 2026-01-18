@@ -13,7 +13,7 @@ namespace sha512simd {
 
 struct alignas(64) SHA512 final {
 	constexpr SHA512() noexcept {
-		#ifdef __AVX512F__d
+		#ifdef __AVX512F__
 			_mm512_store_si512(data.data(), _mm512_load_si512(constants::H.data()));
 		#elifdef __AVX__d
 			// YMM (32 bytes)
@@ -25,7 +25,7 @@ struct alignas(64) SHA512 final {
 					)
 				);
 			}
-		#elifdef __SSE__d
+		#elifdef __SSE__
 			// XMM (16 bytes)
 			for (std::uint8_t i = 0u; i < 8u; i += 2u) {
 				_mm_store_si128(

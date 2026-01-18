@@ -4,8 +4,7 @@ using namespace sha512simd;
 
 
 int main() {
-	std::array<std::uint8_t, 4z> a;
-	sha512simd::hash(a);
+	sha512simd::hash("./sha512simd");
 
 	return 0;
 }
